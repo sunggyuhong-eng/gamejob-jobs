@@ -24,10 +24,13 @@ export type Opening = {
   url: string
   postedAt: string
   deadline: string
-  status: '진행중' | '마감'
+  status: '진행중' | '완료' | '마감'
   targetTo: number
+  toNumber?: number
+  toGroup?: string
   hiredCount: number
   reason: string
+  approvalUrl?: string
   source: 'sheet'
   isNew: boolean
   candidates: Candidate[]
@@ -37,13 +40,6 @@ export type DashboardData = {
   openings: Opening[]
   syncedAt: string
   candidateCount: number
-  applications: ApplicationRecord[]
   sheetApiUrl?: string
-}
-
-export type ApplicationRecord = {
-  date: string
-  source: '게임잡' | '그리팅' | string
-  project: string
-  openingTitle: string
+  projectTotals?: Record<string, number>
 }
